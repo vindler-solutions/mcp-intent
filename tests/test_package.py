@@ -8,7 +8,7 @@ ROOT = Path(__file__).parent.parent
 
 
 def test_version() -> None:
-    assert mcp_intent.__version__ == "0.1.0"
+    assert mcp_intent.__version__ == "0.1.1"
 
 
 def test_one_version_across_packages() -> None:

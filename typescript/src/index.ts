@@ -34,7 +34,7 @@ export { Guidance, GuidanceError, type Family, type Rule } from "./guidance.js";
 export { KeywordRouter, MAX_FAMILIES, parseFamilies, type Router } from "./routers.js";
 export { networkOf, saltFor, signalsFrom, toolsIn, type Signals } from "./sessions.js";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 
 const CLIENT_INFO_META_KEY = "io.modelcontextprotocol/clientInfo";
 

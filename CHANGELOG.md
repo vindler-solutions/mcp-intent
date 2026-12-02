@@ -2,6 +2,11 @@
 
 Newest first. Versions follow semantic versioning.
 
+## 0.1.1 (2026-12-02)
+
+- Package metadata: the homepage link on PyPI and npm points to
+  https://vindler.solutions/mcp-intent, without tracking parameters.
+
 ## 0.1.0 (2026-12-02)
 
 First public release: Python (`mcp-intent` on PyPI, FastMCP and official SDK adapters), TypeScript (`mcp-intent` on npm, official SDK v1 and v2) and Go (`github.com/vindler-solutions/mcp-intent/go`, official go-sdk), with a shared spec and test fixtures.

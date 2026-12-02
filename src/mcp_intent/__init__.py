@@ -14,7 +14,7 @@ from .guidance import Family, Guidance, GuidanceError, Rule
 from .options import EntryOptions
 from .routers import KeywordRouter, Router
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "CloudRouter",

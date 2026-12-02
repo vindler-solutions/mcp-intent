@@ -1,6 +1,6 @@
 [project]
 name = "mcp-intent"
-version = "0.1.0"
+version = "0.1.1"
 description = "Intent-first entry tool and intent analytics for MCP servers"
 readme = "README.md"
 license = "Apache-2.0"
@@ -26,7 +26,7 @@ mcp = ["mcp>=2.3,<3"]
 anthropic = ["anthropic>=2.14"]
 
 [project.urls]
-Homepage = "https://vindler.solutions/?utm_source=pypi&utm_medium=referral&utm_campaign=oss-mcp-intent"
+Homepage = "https://vindler.solutions/mcp-intent"
 Repository = "https://github.com/vindler-solutions/mcp-intent"
 Issues = "https://github.com/vindler-solutions/mcp-intent/issues"
 

@@ -1,10 +1,10 @@
 {
   "name": "mcp-intent",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Intent-first entry tool and intent analytics for MCP servers built with the official TypeScript SDK",
   "license": "Apache-2.0",
   "author": "Vindler Solutions <contact@vindler.solutions>",
-  "homepage": "https://vindler.solutions/?utm_source=npm&utm_medium=referral&utm_campaign=oss-mcp-intent",
+  "homepage": "https://vindler.solutions/mcp-intent",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/vindler-solutions/mcp-intent.git",
