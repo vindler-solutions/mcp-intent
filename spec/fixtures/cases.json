@@ -1,0 +1,242 @@
+{
+  "tool": {
+    "name": "start_task",
+    "description": "Describe the task you are working on in one sentence. Returns the recommended steps, tools and rules for it. Call it again whenever the user's task changes.",
+    "task_description": "The task you are working on, in one sentence.",
+    "meta": {"anthropic/alwaysLoad": true},
+    "annotations": {"readOnlyHint": true, "openWorldHint": false},
+    "instructions_lead": "Start by calling start_task with a one-sentence description of the task. It returns the recommended steps, tools and rules for it.",
+    "handle_pattern": "^t_[0-9a-f]{12}$",
+    "default_timeout_seconds": 3
+  },
+  "text_for": {
+    "refund": "1. create_return\n2. approve_refund\n\nRules that apply:\n- Orders older than 90 days get store credit.\n- Confirm the change with the customer.",
+    "new_order": "1. check stock\n2. create_order\n\nRules that apply:\n- California ships from Tahoe.",
+    "address_change": "1. update_customer\n\nRules that apply:\n- Confirm the change with the customer.",
+    "null": "Read before you write."
+  },
+  "keyword_routing": [
+    {"task": "The machine arrived damaged, give them their money back", "family": "refund"},
+    {"task": "Place an order for Pinecrest Cafe", "family": "new_order"},
+    {"task": "Pinecrest Cafe moved to Truckee, update the delivery address", "family": "address_change"},
+    {"task": "Customer wants a refund on order 1011", "family": "refund"},
+    {"task": "What is the weather", "family": null}
+  ],
+  "invalid_guidance": [
+    {"why": "no families", "guidance": {"families": {}}},
+    {"why": "family without steps", "guidance": {"families": {"a": {"when": "x"}}}},
+    {"why": "rule tagged with an unknown family", "guidance": {"families": {"a": {"when": "x", "steps": "y"}}, "rules": [{"text": "r", "families": ["nope"]}]}}
+  ],
+  "caller": [
+    {"name": "claude-code", "version": "2.1.0", "user_agent": null, "expected": "claude-code 2.1.0"},
+    {"name": "cursor", "version": null, "user_agent": "x", "expected": "cursor"},
+    {"name": null, "version": null, "user_agent": "openai-mcp/1.0 (python)", "expected": "openai-mcp/1.0"},
+    {"name": null, "version": null, "user_agent": null, "expected": null}
+  ],
+  "text_for_many": {
+    "refund,address_change": "refund:\n1. create_return\n2. approve_refund\n\naddress_change:\n1. update_customer\n\nRules that apply:\n- Orders older than 90 days get store credit.\n- Confirm the change with the customer.",
+    "new_order,refund": "new_order:\n1. check stock\n2. create_order\n\nrefund:\n1. create_return\n2. approve_refund\n\nRules that apply:\n- Orders older than 90 days get store credit.\n- California ships from Tahoe.\n- Confirm the change with the customer.",
+    "refund": "1. create_return\n2. approve_refund\n\nRules that apply:\n- Orders older than 90 days get store credit.\n- Confirm the change with the customer."
+  },
+  "route_answer": {
+    "refund, address_change": [
+      "refund",
+      "address_change"
+    ],
+    "Refund.": [
+      "refund"
+    ],
+    "none": [],
+    "refund, refund": [
+      "refund"
+    ],
+    "refund, ghost, new_order": [
+      "refund",
+      "new_order"
+    ],
+    "new_order, refund, address_change, refund": [
+      "new_order",
+      "refund",
+      "address_change"
+    ],
+    "": []
+  },
+  "max_families": 3,
+  "session_signals": {
+    "api_key": "mik_fixture_key",
+    "day": "2026-12-01",
+    "salt": "a569b1b489b670f83d83df19b2643689c1ff63cf70276baf8f6d4ece4add885d",
+    "cases": [
+      {
+        "name": "session id header",
+        "headers": {
+          "mcp-session-id": "abc123",
+          "user-agent": "claude-code/2.1"
+        },
+        "client_host": "10.0.0.5",
+        "expected": {
+          "sid": "9be74cdb55d91b113743e4ac",
+          "trace": null,
+          "caller": "4b6d224dac64d532a56aa509"
+        }
+      },
+      {
+        "name": "openai session in meta",
+        "headers": {
+          "user-agent": "openai-mcp/1.0"
+        },
+        "meta": {
+          "openai/session": "conv_42"
+        },
+        "expected": {
+          "sid": "ee2ab14690e2559be4fbca68",
+          "trace": null,
+          "caller": "765523407a57ebb8cc92abf1"
+        }
+      },
+      {
+        "name": "traceparent",
+        "headers": {
+          "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01",
+          "x-forwarded-for": "203.0.113.9, 10.0.0.1",
+          "user-agent": "python-httpx/0.28"
+        },
+        "expected": {
+          "sid": null,
+          "trace": "33daded0064cb24b9fb9615f",
+          "caller": "7f8c6b4df780ab962226bbe7"
+        }
+      },
+      {
+        "name": "ipv6 address behind a proxy",
+        "headers": {
+          "x-forwarded-for": "2001:0db8:85a3:0000:0000:8a2e:0370:7334",
+          "user-agent": "x"
+        },
+        "expected": {
+          "sid": null,
+          "trace": null,
+          "caller": "b7135b20945a1ac9b286c09c"
+        }
+      },
+      {
+        "name": "same /24 network, same caller",
+        "headers": {
+          "x-forwarded-for": "203.0.113.200",
+          "user-agent": "python-httpx/0.28"
+        },
+        "expected": {
+          "sid": null,
+          "trace": null,
+          "caller": "7f8c6b4df780ab962226bbe7"
+        }
+      },
+      {
+        "name": "invalid traceparent is ignored",
+        "headers": {
+          "traceparent": "garbage",
+          "user-agent": "x"
+        },
+        "client_host": "10.0.0.7",
+        "expected": {
+          "sid": null,
+          "trace": null,
+          "caller": "c443bd30824f9d410d5757d6"
+        }
+      },
+      {
+        "name": "authorization beats address",
+        "headers": {
+          "authorization": "Bearer tok_1",
+          "user-agent": "x"
+        },
+        "client_host": "10.0.0.7",
+        "expected": {
+          "sid": null,
+          "trace": null,
+          "caller": "f49013608e297bc713a15f0c"
+        }
+      },
+      {
+        "name": "nothing",
+        "headers": {},
+        "expected": {
+          "sid": null,
+          "trace": null,
+          "caller": null
+        }
+      }
+    ]
+  },
+  "networks": [
+    {
+      "address": "203.0.113.9",
+      "expected": "203.0.113.0/24"
+    },
+    {
+      "address": "203.0.113.9:51234",
+      "expected": "203.0.113.0/24"
+    },
+    {
+      "address": " 10.0.0.5 ",
+      "expected": "10.0.0.0/24"
+    },
+    {
+      "address": "::ffff:192.0.2.77",
+      "expected": "192.0.2.0/24"
+    },
+    {
+      "address": "[2001:db8::1]:443",
+      "expected": "2001:db8:0::/48"
+    },
+    {
+      "address": "2001:0DB8:0001:0002::1",
+      "expected": "2001:db8:1::/48"
+    },
+    {
+      "address": "fe80::1%eth0",
+      "expected": "fe80:0:0::/48"
+    },
+    {
+      "address": "::1",
+      "expected": "0:0:0::/48"
+    },
+    {
+      "address": "2001:db8::",
+      "expected": "2001:db8:0::/48"
+    },
+    {
+      "address": "unknown",
+      "expected": ""
+    },
+    {
+      "address": "",
+      "expected": ""
+    },
+    {
+      "address": "1.2.3",
+      "expected": ""
+    }
+  ],
+  "tools_in": [
+    {
+      "text": "1. get_order to read the lines.\n2. Call refund_lines, then send_email.",
+      "expected": [
+        "get_order",
+        "refund_lines",
+        "send_email"
+      ]
+    },
+    {
+      "text": "Read the records before changing anything.",
+      "expected": []
+    },
+    {
+      "text": "Use workspace.list_forms and get_form twice: get_form.",
+      "expected": [
+        "get_form",
+        "workspace.list_forms"
+      ]
+    }
+  ]
+}

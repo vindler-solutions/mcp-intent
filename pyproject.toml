@@ -1,0 +1,55 @@
+[project]
+name = "mcp-intent"
+version = "0.1.0"
+description = "Intent-first entry tool and intent analytics for MCP servers"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+authors = [{ name = "Vindler Solutions", email = "contact@vindler.solutions" }]
+keywords = ["mcp", "model-context-protocol", "fastmcp", "mcp-sdk", "agents", "intent", "opentelemetry"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+    "Topic :: Software Development :: Libraries",
+]
+dependencies = ["httpx2>=2.10", "pyyaml>=6", "opentelemetry-api>=1.30"]
+
+[project.optional-dependencies]
+fastmcp = ["fastmcp>=4.2,<5"]
+mcp = ["mcp>=2.3,<3"]
+anthropic = ["anthropic>=2.14"]
+
+[project.urls]
+Homepage = "https://vindler.solutions/?utm_source=pypi&utm_medium=referral&utm_campaign=oss-mcp-intent"
+Repository = "https://github.com/vindler-solutions/mcp-intent"
+Issues = "https://github.com/vindler-solutions/mcp-intent/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_intent"]
+
+[dependency-groups]
+dev = ["fastmcp>=4.2,<5", "mcp>=2.3,<3", "pytest", "pytest-asyncio", "ruff", "mypy", "types-pyyaml", "opentelemetry-sdk", "anthropic>=2.14"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["benchmark", "cloud"]
+
+[tool.mypy]
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

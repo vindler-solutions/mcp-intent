@@ -1,0 +1,23 @@
+# Guidance for the example shop server. Each family needs `when` and `steps`; `keywords` drive the
+# default KeywordRouter. Rules are returned with every family they are tagged for.
+families:
+  refund:
+    when: a customer wants money back for an order
+    keywords: [refund, money back, damaged, broken, return]
+    steps: |
+      1. get_order to read the lines and the order date.
+      2. Refund only the lines the customer reports.
+      3. refund_order with those lines.
+  new_order:
+    when: placing an order for a customer
+    keywords: [place an order, order for, wants, would like, units of]
+    steps: |
+      1. get_customer for the address.
+      2. create_order with the lines and the warehouse the rules give for that address.
+fallback: |
+  Read the relevant records before changing anything, and confirm the result before you finish.
+rules:
+  - text: Orders placed more than 90 days ago are settled as store credit, never refunded in money.
+    families: [refund]
+  - text: Customers in California ship from the Tahoe warehouse; everyone else from Reno.
+    families: [new_order]

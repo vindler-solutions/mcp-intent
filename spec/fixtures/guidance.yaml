@@ -1,0 +1,27 @@
+# Shared fixture: every package (Python, TypeScript, Go) loads this file in its tests and must
+# produce the answers in cases.json. Change both files together.
+families:
+  refund:
+    when: a customer wants money back for an order
+    keywords: [refund, money back, damaged]
+    steps: |
+      1. create_return
+      2. approve_refund
+  new_order:
+    when: placing an order for a customer
+    keywords: [order for, place an order]
+    steps: |
+      1. check stock
+      2. create_order
+  address_change:
+    when: a customer moved and their delivery address needs updating
+    keywords: [new address, moved]
+    steps: "1. update_customer"
+rules:
+  - text: Orders older than 90 days get store credit.
+    families: [refund]
+  - text: California ships from Tahoe.
+    families: [new_order]
+  - text: Confirm the change with the customer.
+    families: [refund, address_change]
+fallback: Read before you write.

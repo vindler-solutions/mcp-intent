@@ -1,0 +1,83 @@
+name: Release
+
+# Runs on a version tag (v0.1.0). Publishes the Python package to PyPI through
+# trusted publishing (no token is stored anywhere) and creates the GitHub
+# release. The npm package is published from the same tag once npm trusted
+# publishing is configured for it (repository variable NPM_TRUSTED_PUBLISHING).
+# The Go module needs no job: it is released by the go/v0.1.0 tag itself.
+
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  check:
+    # Releases come only from the public repository, never from the dev repo.
+    if: github.repository == 'vindler-solutions/mcp-intent'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tag matches the package versions
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          py=$(grep -m1 '^version' pyproject.toml | cut -d'"' -f2)
+          ts=$(node -p "require('./typescript/package.json').version")
+          echo "tag=$tag pyproject=$py package.json=$ts"
+          test "$tag" = "$py" && test "$tag" = "$ts"
+
+  pypi:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/mcp-intent/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - run: uv build
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  npm:
+    needs: check
+    if: vars.NPM_TRUSTED_PUBLISHING == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/mcp-intent
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: typescript
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: typescript/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          registry-url: "https://registry.npmjs.org"
+      - run: npm install -g npm@latest
+      - run: pnpm install --frozen-lockfile
+      - run: npm publish --provenance --access public
+
+  github-release:
+    needs: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release notes from the changelog
+        run: |
+          awk -v v="## ${GITHUB_REF_NAME#v} " 'index($0, v) == 1 {on=1; next} on && /^## / {exit} on {print}' CHANGELOG.md > notes.md
+          test -s notes.md
+      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}
