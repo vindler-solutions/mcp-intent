@@ -18,7 +18,7 @@ import (
 
 // Version is the mcp-intent release this package belongs to; one version line for all three
 // packages.
-const Version = "0.1.1"
+const Version = "0.1.2"
 
 // Text and defaults shared with the Python and TypeScript packages (docs/spec.md).
 const (

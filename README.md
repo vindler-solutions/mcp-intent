@@ -1,19 +1,20 @@
 # mcp-intent
 
-[![PyPI](https://img.shields.io/pypi/v/mcp-intent)](https://pypi.org/project/mcp-intent/)
-[![npm](https://img.shields.io/npm/v/mcp-intent)](https://www.npmjs.com/package/mcp-intent)
-[![Python](https://img.shields.io/pypi/pyversions/mcp-intent)](https://pypi.org/project/mcp-intent/)
+**See what AI agents come to your MCP server to do, and give them your rules before they start.**
+
+[![PyPI](https://img.shields.io/pypi/v/mcp-intent?cacheSeconds=3600)](https://pypi.org/project/mcp-intent/)
+[![npm](https://img.shields.io/npm/v/mcp-intent?cacheSeconds=3600)](https://www.npmjs.com/package/mcp-intent)
+[![Python](https://img.shields.io/pypi/pyversions/mcp-intent?cacheSeconds=3600)](https://pypi.org/project/mcp-intent/)
 [![CI](https://github.com/vindler-solutions/mcp-intent/actions/workflows/ci.yml/badge.svg)](https://github.com/vindler-solutions/mcp-intent/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](https://github.com/vindler-solutions/mcp-intent/blob/main/LICENSE)
 [![mcp-intent Cloud](https://img.shields.io/badge/Cloud-free%20beta-00B4D8)](https://app.mcp-intent.com)
 
-An intent-first entry tool for MCP servers.
-
-An agent connecting to your MCP server sees a list of tools and guesses how to use them. Your
-company rules (which warehouse serves which customer, when a refund becomes store credit, what
-needs a manager's approval) are usually nowhere it can see. With `mcp-intent`, the agent's first
-call states what it is trying to do, and your server answers with the steps and the rules for that
-kind of task. The stated task is also a record of what people come to your server to do.
+When an agent connects to your MCP server, it sees a list of tools and guesses how to use them.
+With `mcp-intent`, its first call says what it is trying to do, in one sentence. Your server
+answers with the steps and rules for that kind of task: which warehouse serves which customer,
+when a refund becomes store credit, what needs a manager's approval. Every stated task is
+recorded, so you learn what people use your server for: intent analytics, in your own logs or on
+mcp-intent Cloud.
 
 Your other tools are not touched: nothing is injected into their schemas, and the handle the entry
 tool returns is never required anywhere.

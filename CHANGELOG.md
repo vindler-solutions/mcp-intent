@@ -2,6 +2,11 @@
 
 Newest first. Versions follow semantic versioning.
 
+## 0.1.2 (2026-12-02)
+
+- README and package descriptions: a plain opening line, and the PyPI and Python badges
+  fixed on GitHub (they showed the "not found" image cached before the first publish).
+
 ## 0.1.1 (2026-12-02)
 
 - Package metadata: the homepage link on PyPI and npm points to

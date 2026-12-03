@@ -1,7 +1,7 @@
 [project]
 name = "mcp-intent"
-version = "0.1.1"
-description = "Intent-first entry tool and intent analytics for MCP servers"
+version = "0.1.2"
+description = "See what AI agents come to your MCP server to do, and give them your rules before they start"
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]

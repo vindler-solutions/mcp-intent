@@ -1,6 +1,7 @@
 # mcp-intent for Go
 
-An intent-first entry tool for MCP servers built with the official Go SDK
+See what AI agents come to your MCP server to do, and give them your rules before they start.
+For MCP servers built with the official Go SDK
 (`github.com/modelcontextprotocol/go-sdk`).
 
 The agent's first call states what it is trying to do, and your server answers with the steps and

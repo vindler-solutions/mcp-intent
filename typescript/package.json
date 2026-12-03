@@ -1,7 +1,7 @@
 {
   "name": "mcp-intent",
-  "version": "0.1.1",
-  "description": "Intent-first entry tool and intent analytics for MCP servers built with the official TypeScript SDK",
+  "version": "0.1.2",
+  "description": "See what AI agents come to your MCP server to do, and give them your rules before they start. For the official TypeScript SDK",
   "license": "Apache-2.0",
   "author": "Vindler Solutions <contact@vindler.solutions>",
   "homepage": "https://vindler.solutions/mcp-intent",

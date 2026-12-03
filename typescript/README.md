@@ -1,6 +1,7 @@
 # mcp-intent for TypeScript
 
-An intent-first entry tool for MCP servers built with the official TypeScript SDK, v1
+See what AI agents come to your MCP server to do, and give them your rules before they start.
+For MCP servers built with the official TypeScript SDK, v1
 (`@modelcontextprotocol/sdk`) or v2 (`@modelcontextprotocol/server`).
 
 The agent's first call states what it is trying to do, and your server answers with the steps and
